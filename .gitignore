@@ -1,0 +1,52 @@
+# Environment variables (API keys - never commit these)
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# LlamaIndex / vector store cache
+storage/
+.storage/
+*.index
+index_store.json
+docstore.json
+graph_store.json
+vector_store.json
+image__vector_store.json
+
+# Pinecone / embedding cache
+.cache/
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+*.ipynb
+
+
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
+logs/

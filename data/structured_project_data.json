@@ -1,0 +1,166 @@
+{
+  "decisions": [
+    {
+      "id": "ADR-001",
+      "title": "Frontend Framework: React 18",
+      "summary": "Use React 18 as the UI library due to its component model, data flow, and ecosystem support.",
+      "tags": [
+        "UI",
+        "Framework"
+      ],
+      "observed_at": "2026-03-15"
+    },
+    {
+      "id": "ADR-002",
+      "title": "Build Tool: Vite 5",
+      "summary": "Vite 5 is chosen for bundling and development due to its fast startup, HMR, and React integration.",
+      "tags": [
+        "Build",
+        "Tool"
+      ],
+      "observed_at": "2026-03-15"
+    },
+    {
+      "id": "ADR-003",
+      "title": "Data Persistence: Browser LocalStorage",
+      "summary": "Persist transaction data in browser localStorage for an MVP, eliminating backend and database costs.",
+      "tags": [
+        "Data",
+        "Persistence"
+      ],
+      "observed_at": "2026-03-15"
+    },
+    {
+      "id": "ADR-004",
+      "title": "Styling: Plain CSS with Custom Properties",
+      "summary": "Use plain CSS with custom properties for zero runtime overhead and easy maintenance.",
+      "tags": [
+        "Styling",
+        "CSS"
+      ],
+      "observed_at": "2026-03-15"
+    },
+    {
+      "id": "ADR-005",
+      "title": "State Management: React Built-in Hooks",
+      "summary": "Manage state with React's built-in hooks for a small state surface, avoiding premature optimization.",
+      "tags": [
+        "State",
+        "Management"
+      ],
+      "observed_at": "2026-03-15"
+    },
+    {
+      "id": "ADR-006",
+      "title": "Language: JavaScript (JSX)",
+      "summary": "Write the MVP in JavaScript with JSX for faster bootstrapping, with TypeScript migration planned.",
+      "tags": [
+        "Language",
+        "JavaScript"
+      ],
+      "observed_at": "2026-03-15"
+    },
+    {
+      "id": "ADR-007",
+      "title": "Currency Formatting: Intl.NumberFormat",
+      "summary": "Use Intl.NumberFormat for locale-aware currency formatting.",
+      "tags": [
+        "Currency",
+        "Formatting"
+      ],
+      "observed_at": "2026-03-15"
+    },
+    {
+      "id": "ADR-008",
+      "title": "ID Generation: crypto.randomUUID()",
+      "summary": "Generate transaction IDs with crypto.randomUUID() for cryptographic randomness.",
+      "tags": [
+        "ID",
+        "Generation"
+      ],
+      "observed_at": "2026-03-15"
+    }
+  ],
+  "rules": [
+    {
+      "id": "SW-001",
+      "rule_text": "Do not modify total calculation logic without writing or updating a unit test.",
+      "scope": "Calculation",
+      "observed_at": "2026-03-15"
+    },
+    {
+      "id": "SW-002",
+      "rule_text": "Do not change the locale or currency code without reviewing all display components.",
+      "scope": "Currency",
+      "observed_at": "2026-03-15"
+    },
+    {
+      "id": "SW-003",
+      "rule_text": "Do not rename the localStorage key after deployment or sharing with users.",
+      "scope": "Data",
+      "observed_at": "2026-03-15"
+    },
+    {
+      "id": "SW-004",
+      "rule_text": "Do not use array index as a transaction ID.",
+      "scope": "ID",
+      "observed_at": "2026-03-15"
+    },
+    {
+      "id": "SW-005",
+      "rule_text": "Require explicit user confirmation for delete actions.",
+      "scope": "Deletion",
+      "observed_at": "2026-03-15"
+    },
+    {
+      "id": "SW-006",
+      "rule_text": "Always parse and validate amount input before storing.",
+      "scope": "Validation",
+      "observed_at": "2026-03-15"
+    }
+  ],
+  "warnings": [
+    {
+      "id": "SW-001",
+      "area": "Calculation",
+      "message": "Modifying total calculation logic may introduce silent data corruption or irreversible user-facing bugs.",
+      "severity": "High",
+      "observed_at": "2026-03-15"
+    },
+    {
+      "id": "SW-002",
+      "area": "Currency",
+      "message": "Changing locale or currency code affects symbol position, separators, and may cause cascading UI issues.",
+      "severity": "High",
+      "observed_at": "2026-03-15"
+    },
+    {
+      "id": "SW-003",
+      "area": "Data",
+      "message": "Renaming the localStorage key will make existing user data invisible and unrecoverable.",
+      "severity": "High",
+      "observed_at": "2026-03-15"
+    },
+    {
+      "id": "SW-004",
+      "area": "ID",
+      "message": "Using array index as ID causes bugs when transactions are deleted, leading to stale references.",
+      "severity": "Medium",
+      "observed_at": "2026-03-15"
+    },
+    {
+      "id": "SW-005",
+      "area": "Deletion",
+      "message": "Immediate deletion without confirmation means permanent, unrecoverable data loss.",
+      "severity": "High",
+      "observed_at": "2026-03-15"
+    },
+    {
+      "id": "SW-006",
+      "area": "Validation",
+      "message": "Raw input from <input type=\"number\"> may contain invalid data, always parse and validate.",
+      "severity": "Medium",
+      "observed_at": "2026-03-15"
+    }
+  ]
+}
